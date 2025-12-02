@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escenarios para aprender con IA - Encuentro #2</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fuentes profesionales -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Iconos Phosphor -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Librería de Animaciones -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <link rel="icon" type="image/png" href="images/escenarios_de_aprendizaje_con_IA_circular-removebg-preview(2).png">
+
+    <style>
+        /* Paleta de colores educativa profesional */
+        :root {
+            --primary-blue: #1e40af;
+            --primary-navy: #1e3a8a;
+            --secondary-teal: #0d9488;
+            --accent-orange: #ea580c;
+            --neutral-gray: #64748b;
+            --light-gray: #f1f5f9;
+            --white: #ffffff;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--light-gray);
+            color: var(--text-dark);
+        }
+        
+        h1, h2, h3, h4, .font-heading { 
+            font-family: 'Poppins', sans-serif; 
+            font-weight: 600;
+        }
+        
+        /* Gradientes educativos */
+        .bg-gradient-primary {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-navy) 50%, var(--secondary-teal) 100%);
+        }
+        
+        .bg-gradient-secondary {
+            background: linear-gradient(135deg, var(--secondary-teal) 0%, var(--primary-blue) 100%);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(to right, var(--primary-blue), var(--secondary-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Efecto cristal profesional */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 32px rgba(30, 64, 175, 0.1);
+        }
+        
+        /* Cards educativas */
+        .edu-card {
+            background: var(--white);
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(30, 64, 175, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .edu-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(30, 64, 175, 0.15);
+        }
+        
+        /* Checkbox personalizado */
+        .custom-checkbox input:checked + div {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+            transform: scale(1.05);
+        }
+        
+        /* Acordeón suave */
+        .accordion-content {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        
+        .accordion-open {
+            max-height: 2000px;
+            opacity: 1;
+        }
+        
+        /* Botones interactivos */
+        .btn-primary {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-navy);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(30, 64, 175, 0.3);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary-teal);
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-secondary:hover {
+            background: #0f766e;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(13, 148, 136, 0.3);
+        }
+        
+        /* Navegación pegajosa */
+        .sticky-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(30, 64, 175, 0.1);
+        }
+        
+        .nav-item {
+            color: var(--text-light);
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            color: var(--primary-blue);
+            background: rgba(30, 64, 175, 0.1);
+        }
+        
+        /* Modales */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+        }
+        
+        .modal-content {
+            background-color: var(--white);
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-header {
+            background: var(--bg-gradient-primary);
+            color: var(--white);
+            padding: 20px;
+            border-radius: 16px 16px 0 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .modal-body {
+            padding: 24px;
+        }
+        
+        .modal-close {
+            color: var(--white);
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-left: auto;
+        }
+        
+        .modal-close:hover {
+            opacity: 0.7;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-item span {
+                display: none;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+            }
+        }
+        
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        /* Efectos de hover para cards */
+        .scenario-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .scenario-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 48px rgba(30, 64, 175, 0.2);
+        }
+        
+        /* Badges y etiquetas */
+        .badge {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .badge-primary {
+            background: rgba(30, 64, 175, 0.1);
+            color: var(--primary-blue);
+        }
+        
+        .badge-secondary {
+            background: rgba(13, 148, 136, 0.1);
+            color: var(--secondary-teal);
+        }
+        
+        /* Progreso visual */
+        .progress-bar {
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, var(--primary-blue), var(--secondary-teal));
+            height: 100%;
+            transition: width 0.5s ease;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Barra de progreso superior -->
+    <div class="fixed top-0 left-0 w-full h-2 bg-gray-200 z-50">
+        <div id="progress-fill" class="h-full bg-gradient-to-r from-blue-600 via-teal-500 to-blue-800 w-0 transition-all duration-700 ease-out"></div>
+    </div>
+
+    <!-- Header pegajoso -->
+    <header class="sticky top-2 z-40 px-4 pt-2">
+        <div class="glass-panel rounded-2xl max-w-6xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-4">
+                    <img src="images/escenarios_de_aprendizaje_con_IA_circular-removebg-preview(2).png" alt="Logo IA" class="w-12 h-12 rounded-full">
+                    <div>
+                        <h1 class="text-xl font-bold text-gradient">Escenarios para aprender con IA</h1>
+                        <p class="text-sm text-gray-600">Encuentro sincrónico #2</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="progress-bar w-32">
+                        <div class="progress-fill" id="headerProgressFill" style="width: 0%"></div>
+                    </div>
+                    <span class="text-sm font-medium text-gray-700" id="headerProgressText">0%</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegación pegajosa -->
+    <nav class="sticky top-20 z-30 px-4 mt-4">
+        <div class="glass-panel rounded-2xl max-w-6xl mx-auto px-6 py-3">
+            <div class="flex justify-center gap-2 md:gap-4 flex-wrap">
+                <a href="#inicio" class="nav-item active" data-section="inicio">
+                    <i class="ph ph-house mr-2"></i>
+                    <span>Inicio</span>
+                </a>
+                <a href="#primer-momento" class="nav-item" data-section="primer-momento">
+                    <i class="ph ph-play-circle mr-2"></i>
+                    <span>Primer momento</span>
+                </a>
+                <a href="#segundo-momento" class="nav-item" data-section="segundo-momento">
+                    <i class="ph ph-brain mr-2"></i>
+                    <span>Segundo momento</span>
+                </a>
+                <a href="#tercer-momento" class="nav-item" data-section="tercer-momento">
+                    <i class="ph ph-users mr-2"></i>
+                    <span>Tercer momento</span>
+                </a>
+                <a href="#cuarto-momento" class="nav-item" data-section="cuarto-momento">
+                    <i class="ph ph-lightbulb mr-2"></i>
+                    <span>Cuarto momento</span>
+                </a>
+                <a href="#reflexion-final" class="nav-item" data-section="reflexion-final">
+                    <i class="ph ph-star mr-2"></i>
+                    <span>Reflexión final</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-8 mt-8">
+        
+        <!-- Sección de Inicio -->
+        <section id="inicio" class="mb-16" data-aos="fade-up">
+            <div class="edu-card p-8 text-center">
+                <div class="mb-8">
+                    <img src="images/escenarios_de_aprendizaje_con_IA_circular-removebg-preview(2).png" alt="Escenarios IA" class="w-32 h-32 mx-auto mb-6 rounded-full shadow-lg">
+                    <h2 class="text-4xl font-bold text-gradient mb-4">Bienvenidos al encuentro</h2>
+                    <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-6">
+                        En esta clase exploraremos los diferentes escenarios de aprendizaje con Inteligencia Artificial 
+                        y cómo podemos implementarlos en nuestras prácticas docentes.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="flex items-center justify-center gap-3 p-4 bg-blue-50 rounded-xl">
+                        <i class="ph ph-calendar text-2xl text-blue-600"></i>
+                        <span class="font-medium">Fecha del encuentro: 2/12/2025</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-3 p-4 bg-teal-50 rounded-xl">
+                        <i class="ph ph-clock text-2xl text-teal-600"></i>
+                        <span class="font-medium">Duración estimada: 90 minutos</span>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center">
+                    <label class="custom-checkbox flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" class="moment-checkbox hidden" data-moment="inicio">
+                        <div class="w-6 h-6 border-2 border-gray-300 rounded-md flex items-center justify-center transition-all">
+                            <i class="ph ph-check text-white text-sm opacity-0"></i>
+                        </div>
+                        <span class="font-medium">Completado</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- Primer Momento -->
+        <section id="primer-momento" class="mb-16" data-aos="fade-up">
+            <div class="edu-card p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-primary rounded-xl flex items-center justify-center">
+                            <i class="ph ph-play-circle text-2xl text-white"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Primer Momento</h2>
+                            <p class="text-gray-600">Recursos y enlaces importantes</p>
+                        </div>
+                    </div>
+                    <label class="custom-checkbox flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" class="moment-checkbox hidden" data-moment="primer-momento">
+                        <div class="w-6 h-6 border-2 border-gray-300 rounded-md flex items-center justify-center transition-all">
+                            <i class="ph ph-check text-white text-sm opacity-0"></i>
+                        </div>
+                        <span class="font-medium">Completado</span>
+                    </label>
+                </div>
+                
+                <p class="text-gray-600 mb-8">
+                    Accede a los recursos principales del curso y mantente conectado con la comunidad de aprendizaje.
+                </p>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <a href="https://ead.uncu.edu.ar/course/view.php?id=1306" target="_blank" class="edu-card p-6 hover:shadow-lg transition-all group">
+                        <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-blue-200 transition-colors">
+                            <i class="ph ph-graduation-cap text-2xl text-blue-600"></i>
+                        </div>
+                        <h3 class="font-semibold mb-2">Aula virtual</h3>
+                        <p class="text-sm text-gray-600">Accede al campus virtual del curso</p>
+                    </a>
+                    
+                    <a href="https://t.me/+KPdDC3RrNntkMTcx" target="_blank" class="edu-card p-6 hover:shadow-lg transition-all group">
+                        <div class="w-12 h-12 bg-teal-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-teal-200 transition-colors">
+                            <i class="ph ph-telegram-logo text-2xl text-teal-600"></i>
+                        </div>
+                        <h3 class="font-semibold mb-2">Grupo de Telegram</h3>
+                        <p class="text-sm text-gray-600">Únete a la comunidad de aprendizaje</p>
+                    </a>
+                    
+                    <a href="https://ead.uncu.edu.ar/pluginfile.php/136286/mod_resource/content/2/hojaderuta.html" target="_blank" class="edu-card p-6 hover:shadow-lg transition-all group">
+                        <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-orange-200 transition-colors">
+                            <i class="ph ph-map-trifold text-2xl text-orange-600"></i>
+                        </div>
+                        <h3 class="font-semibold mb-2">Mapa de ruta 1er sincrónico</h3>
+                        <p class="text-sm text-gray-600">Revisa el contenido del encuentro anterior</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Segundo Momento -->
+        <section id="segundo-momento" class="mb-16" data-aos="fade-up">
+            <!-- Me quiere no me quiere -->
+            <div class="edu-card p-8 mb-8">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-secondary rounded-xl flex items-center justify-center">
+                            <i class="ph ph-heart text-2xl text-white"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Me quiere no me quiere...</h2>
+                            <p class="text-gray-600">Test de escenarios de vinculación con la IA</p>
+                        </div>
+                    </div>
+                    <label class="custom-checkbox flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" class="moment-checkbox hidden" data-moment="test-ia">
+                        <div class="w-6 h-6 border-2 border-gray-300 rounded-md flex items-center justify-center transition-all">
+                            <i class="ph ph-check text-white text-sm opacity-0"></i>
+                        </div>
+                        <span class="font-medium">Completado</span>
+                    </label>
+                </div>
+                
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold mb-4">Test "Escenarios de vinculación con la IA"</h3>
+                    <p class="text-gray-600 mb-6">
+                        Este test nos ayudará a identificar en qué escenario de vinculación con la IA nos encontramos actualmente como docentes. 
+                        Descubriremos si estamos utilizando la IA como una herramienta, como un copiloto o si estamos creando experiencias educativas innovadoras con ella.
+                    </p>
+                    
+                    <a href="https://form.jotform.com/253343672974668" target="_blank" class="btn-primary inline-flex items-center gap-2">
+                        <i class="ph ph-clipboard-text"></i>
+                        Realizar el test
+                    </a>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Análisis de los resultados</h3>
+                    <p class="text-gray-600 mb-6">Una vez completado el test, podrás analizar tus resultados según la siguiente escala:</p>
+                    
+                    <div class="grid md:grid-cols-3 gap-4 mb-8">
+                        <div class="p-4 bg-blue-50 border border-blue-200 rounded-xl">
+                            <h4 class="font-semibold text-blue-700 mb-2">Menos de 13 puntos</h4>
+                            <p class="text-sm text-blue-600">IA como herramienta. Producir con IA</p>
+                        </div>
+                        <div class="p-4 bg-purple-50 border border-purple-200 rounded-xl">
+                            <h4 class="font-semibold text-purple-700 mb-2">13 a 24 puntos</h4>
+                            <p class="text-sm text-purple-600">Pensar con IA – IA como copiloto</p>
+                        </div>
+                        <div class="p-4 bg-teal-50 border border-teal-200 rounded-xl">
+                            <h4 class="font-semibold text-teal-700 mb-2">25 puntos y más</h4>
+                            <p class="text-sm text-teal-600">Dar vida a la IA – Crear con IA</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="border border-gray-200 rounded-xl overflow-hidden">
+                            <button class="interpretation-btn w-full p-4 text-left bg-gray-50 hover:bg-gray-100 transition-colors flex justify-between items-center" data-result="1">
+                                <span class="font-medium text-blue-700">Ver interpretación para menos de 13 puntos</span>
+                                <i class="ph ph-caret-down text-blue-700 transition-transform"></i>
+                            </button>
+                            <div class="interpretation-content accordion-content" id="result1">
+                                <div class="p-4 bg-blue-50">
+                                    <p class="text-gray-700">¡Felicitaciones por dar tus primeros pasos en los escenarios de la IA en educación! Actualmente estás utilizando la IA principalmente como una herramienta para tareas específicas, lo que corresponde al primer momento. Para avanzar al siguiente nivel, te recomendamos comenzar a dialogar más extensamente con herramientas como chat conversacionales (por ej. Chat GPT) para explorar ideas pedagógicas y refinar tus propuestas educativas. Recuerda que la IA puede ser un gran copiloto en tu proceso creativo.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="border border-gray-200 rounded-xl overflow-hidden">
+                            <button class="interpretation-btn w-full p-4 text-left bg-gray-50 hover:bg-gray-100 transition-colors flex justify-between items-center" data-result="2">
+                                <span class="font-medium text-purple-700">Ver interpretación para 13 a 24 puntos</span>
+                                <i class="ph ph-caret-down text-purple-700 transition-transform"></i>
+                            </button>
+                            <div class="interpretation-content accordion-content" id="result2">
+                                <div class="p-4 bg-purple-50">
+                                    <p class="text-gray-700">¡Excelente trabajo! Te encuentras en el segundo escenario de la IA en educación, utilizándola como un copiloto en tus procesos de diseño pedagógico. Estás aprovechando el potencial de la IA para la toma de decisiones y la ideación conjunta. Para avanzar al siguiente escenario, considera diseñar experiencias donde los estudiantes interactúen directamente con sistemas de IA como parte activa del proceso de aprendizaje, explorando nuevas formas de enseñanza y construcción de conocimiento.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="border border-gray-200 rounded-xl overflow-hidden">
+                            <button class="interpretation-btn w-full p-4 text-left bg-gray-50 hover:bg-gray-100 transition-colors flex justify-between items-center" data-result="3">
+                                <span class="font-medium text-teal-700">Ver interpretación para 25 puntos y más</span>
+                                <i class="ph ph-caret-down text-teal-700 transition-transform"></i>
+                            </button>
+                            <div class="interpretation-content accordion-content" id="result3">
+                                <div class="p-4 bg-teal-50">
+                                    <p class="text-gray-700">¡Felicitaciones! Has alcanzado el tercer escenario de la IA en educación. Estás creando experiencias educativas innovadoras donde la IA se integra activamente en el proceso de aprendizaje, permitiendo nuevas formas de interacción y construcción de conocimiento. Tu enfoque aprovecha al máximo el potencial transformador de la IA en educación. Te animamos a seguir explorando nuevas posibilidades y compartiendo tus experiencias con otros docentes para inspirar la comunidad educativa.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Repensamos cada escenario -->
+            <div class="edu-card p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-primary rounded-xl flex items-center justify-center">
+                            <i class="ph ph-brain text-2xl text-white"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Repensamos cada escenario</h2>
+                            <p class="text-gray-600">¿De qué se trata cada escenario?</p>
+                        </div>
+                    </div>
+                    <label class="custom-checkbox flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" class="moment-checkbox hidden" data-moment="escenarios">
+                        <div class="w-6 h-6 border-2 border-gray-300 rounded-md flex items-center justify-center transition-all">
+                            <i class="ph ph-check text-white text-sm opacity-0"></i>
+                        </div>
+                        <span class="font-medium">Completado</span>
+                    </label>
+                </div>
+                
+                <p class="text-gray-600 mb-6">
+                    En este momento exploraremos en profundidad cada uno de los escenarios de vinculación con la IA en educación, 
+                    comprendiendo sus características y aplicaciones prácticas.
+                </p>
+                
+                <a href="https://view.genially.com/671262ed303c44dae0dcf963" target="_blank" class="btn-secondary inline-flex items-center gap-2 mb-8">
+                    <i class="ph ph-presentation"></i>
+                    Ver presentación de escenarios
+                </a>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Escenario 1: Producir con IA -->
+                    <div class="scenario-card edu-card p-6" data-scenario="producir">
+                        <div class="text-center mb-4">
+                            <img src="images/insignia-2dialogogenerativoconia.png" alt="Producir con IA" class="w-20 h-20 mx-auto mb-4 rounded-full">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">Producir con IA</h3>
+                            <p class="text-sm text-gray-600">IA como herramienta para crear contenidos</p>
+                        </div>
+                        
+                        <p class="text-sm text-gray-700 mb-4">
+                            En este escenario utilizamos la IA como una herramienta para crear contenidos, automatizar tareas y optimizar procesos.
+                        </p>
+                        
+                        <div class="mb-4">
+                            <h4 class="font-medium text-gray-800 mb-2">Herramientas:</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <a href="https://app.napkin.ai/" target="_blank" class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-md hover:bg-blue-200 transition-colors">Napkin AI</a>
+                                <a href="https://www.meta.ai/" target="_blank" class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-md hover:bg-blue-200 transition-colors">Meta AI</a>
+                                <a href="https://www.canva.com/ai" target="_blank" class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-md hover:bg-blue-200 transition-colors">Canva AI</a>
+                            </div>
+                        </div>
+                        
+                        <button class="expand-btn w-full btn-primary text-sm py-2" data-target="producir-modal">
+                            <i class="ph ph-arrows-out mr-2"></i>
+                            Ver más detalles
+                        </button>
+                    </div>
+
+                    <!-- Escenario 2: Pensar con IA -->
+                    <div class="scenario-card edu-card p-6" data-scenario="pensar">
+                        <div class="text-center mb-4">
+                            <img src="images/insignia4-dialogogenerativoconuno.png" alt="Pensar con IA" class="w-20 h-20 mx-auto mb-4 rounded-full">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">Pensar con IA</h3>
+                            <p class="text-sm text-gray-600">IA como copiloto en el proceso de reflexión pedagógica</p>
+                        </div>
+                        
+                        <p class="text-sm text-gray-700 mb-4">
+                            En este escenario, la IA se convierte en nuestro copiloto de pensamiento, ayudándonos a reflexionar y tomar decisiones pedagógicas.
+                        </p>
+                        
+                        <div class="mb-4">
+                            <h4 class="font-medium text-gray-800 mb-2">Herramientas:</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <a href="https://chatgpt.com/" target="_blank" class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded-md hover:bg-purple-200 transition-colors">ChatGPT</a>
+                                <a href="https://claude.ai/" target="_blank" class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded-md hover:bg-purple-200 transition-colors">Claude AI</a>
+                                <a href="https://gemini.google.com/" target="_blank" class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded-md hover:bg-purple-200 transition-colors">Gemini</a>
+                            </div>
+                        </div>
+                        
+                        <button class="expand-btn w-full btn-primary text-sm py-2" data-target="pensar-modal">
+                            <i class="ph ph-arrows-out mr-2"></i>
+                            Ver más detalles
+                        </button>
+                    </div>
+
+                    <!-- Escenario 3: Dar vida a la IA -->
+                    <div class="scenario-card edu-card p-6" data-scenario="crear">
+                        <div class="text-center mb-4">
+                            <img src="images/insignia1-continuum.png" alt="Dar vida a la IA" class="w-20 h-20 mx-auto mb-4 rounded-full">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">Dar vida a la IA</h3>
+                            <p class="text-sm text-gray-600">IA como creadora de experiencias personalizadas</p>
+                        </div>
+                        
+                        <p class="text-sm text-gray-700 mb-4">
+                            En este escenario avanzado, creamos experiencias educativas donde la IA interactúa directamente con los estudiantes.
+                        </p>
+                        
+                        <div class="mb-4">
+                            <h4 class="font-medium text-gray-800 mb-2">Herramientas:</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <a href="https://www.khanacademy.org/" target="_blank" class="text-xs bg-teal-100 text-teal-700 px-2 py-1 rounded-md hover:bg-teal-200 transition-colors">Khan Academy</a>
+                                <a href="https://www.duolingo.com/" target="_blank" class="text-xs bg-teal-100 text-teal-700 px-2 py-1 rounded-md hover:bg-teal-200 transition-colors">Duolingo</a>
+                                <a href="https://www.coursera.org/" target="_blank" class="text-xs bg-teal-100 text-teal-700 px-2 py-1 rounded-md hover:bg-teal-200 transition-colors">Coursera</a>
+                            </div>
+                        </div>
+                        
+                        <button class="expand-btn w-full btn-primary text-sm py-2" data-target="crear-modal">
+                            <i class="ph ph-arrows-out mr-2"></i>
+                            Ver más detalles
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tercer Momento -->
+        <section id="tercer-momento" class="mb-16" data-aos="fade-up">
+            <div class="edu-card p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-secondary rounded-xl flex items-center justify-center">
+                            <i class="ph ph-users text-2xl text-white"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Tercer Momento</h2>
+                            <p class="text-gray-600">Volvemos sobre los recorridos</p>
+                        </div>
+                    </div>
+                    <label class="custom-checkbox flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" class="moment-checkbox hidden" data-moment="tercer-momento">
+                        <div class="w-6 h-6 border-2 border-gray-300 rounded-md flex items-center justify-center transition-all">
+                            <i class="ph ph-check text-white text-sm opacity-0"></i>
+                        </div>
+                        <span class="font-medium">Completado</span>
+                    </label>
+                </div>
+                
+                <p class="text-gray-600 mb-8">
+                    Es momento de reflexionar sobre nuestro aprendizaje y consolidar los conocimientos adquiridos a través de los diálogos generativos.
+                </p>
+                
+                <!-- Diálogos con insignias -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- Diálogo 1: IA como continuum -->
+                    <div class="dialogue-card edu-card p-6 cursor-pointer" data-dialogue="continuum">
+                        <div class="text-center mb-4">
+                            <img src="images/insignia1-continuum.png" alt="IA como continuum" class="w-16 h-16 mx-auto mb-3 rounded-full">
+                            <h3 class="font-semibold text-gray-800">Explorador/a del pasado y presente</h3>
+                            <p class="text-sm text-gray-600">IA como continuum</p>
+                        </div>
+                        <button class="w-full btn-secondary text-sm py-2" data-target="continuum-modal">
+                            <i class="ph ph-chat-circle mr-2"></i>
+                            Ver diálogo
+                        </button>
+                    </div>
+                    
+                    <!-- Diálogo 2: Creador/a con IA -->
+                    <div class="dialogue-card edu-card p-6 cursor-pointer" data-dialogue="creador">
+                        <div class="text-center mb-4">
+                            <img src="images/insignia-2dialogogenerativoconia.png" alt="Creador con IA" class="w-16 h-16 mx-auto mb-3 rounded-full">
+                            <h3 class="font-semibold text-gray-800">Creador/a con IA</h3>
+                            <p class="text-sm text-gray-600">Diálogo generativo con IA</p>
+                        </div>
+                        <button class="w-full btn-secondary text-sm py-2" data-target="creador-modal">
+                            <i class="ph ph-chat-circle mr-2"></i>
+                            Ver diálogo
+                        </button>
+                    </div>
+                    
+                    <!-- Diálogo 3: Dialogador/a entre pares -->
+                    <div class="dialogue-card edu-card p-6 cursor-pointer" data-dialogue="pares">
+                        <div class="text-center mb-4">
+                            <img src="images/insignia3-dialogogenerativoconpares.png" alt="Diálogo entre pares" class="w-16 h-16 mx-auto mb-3 rounded-full">
+                            <h3 class="font-semibold text-gray-800">Dialogador/a entre pares</h3>
+                            <p class="text-sm text-gray-600">Diálogo generativo con pares</p>
+                        </div>
+                        <button class="w-full btn-secondary text-sm py-2" data-target="pares-modal">
+                            <i class="ph ph-chat-circle mr-2"></i>
+                            Ver diálogo
+                        </button>
+                    </div>
+                    
+                    <!-- Diálogo 4: Reflexivo/a expandido/a -->
+                    <div class="dialogue-card edu-card p-6 cursor-pointer" data-dialogue="reflexivo">
+                        <div class="text-center mb-4">
+                            <img src="images/insignia4-dialogogenerativoconuno.png" alt="Reflexivo expandido" class="w-16 h-16 mx-auto mb-3 rounded-full">
+                            <h3 class="font-semibold text-gray-800">Reflexivo/a expandido/a</h3>
+                            <p class="text-sm text-gray-600">Diálogo con nosotros mismos</p>
+                        </div>
+                        <button class="w-full btn-secondary text-sm py-2" data-target="reflexivo-modal">
+                            <i class="ph ph-chat-circle mr-2"></i>
+                            Ver diálogo
+                        </button>
+                    </div>
+                    
+                    <!-- Diálogo 5: Diálogo en redes -->
+                    <div class="dialogue-card edu-card p-6 cursor-pointer" data-dialogue="redes">
+                        <div class="text-center mb-4">
+                            <img src="images/insignia5-dialogoenredes.png" alt="Diálogo en redes" class="w-16 h-16 mx-auto mb-3 rounded-full">
+                            <h3 class="font-semibold text-gray-800">Diálogo en redes</h3>
+                            <p class="text-sm text-gray-600">Expandir en comunidades</p>
+                        </div>
+                        <button class="w-full btn-secondary text-sm py-2" data-target="redes-modal">
+                            <i class="ph ph-chat-circle mr-2"></i>
+                            Ver diálogo
+                        </button>
+                    </div>
+                    
+                    <!-- Bitácora -->
+                    <div class="dialogue-card edu-card p-6 cursor-pointer bg-gradient-to-br from-orange-50 to-orange-100 border-orange-200" data-dialogue="bitacora">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 bg-orange-500 rounded-full mx-auto mb-3 flex items-center justify-center">
+                                <i class="ph ph-notebook text-2xl text-white"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-800">Bitácora 5</h3>
+                            <p class="text-sm text-gray-600">Registro reflexivo de aprendizaje</p>
+                        </div>
+                        <button class="w-full bg-orange-500 hover:bg-orange-600 text-white text-sm py-2 px-4 rounded-lg transition-colors" data-target="bitacora-modal">
+                            <i class="ph ph-pencil mr-2"></i>
+                            Abrir bitácora
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cuarto Momento -->
+        <section id="cuarto-momento" class="mb-16" data-aos="fade-up">
+            <div class="edu-card p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-primary rounded-xl flex items-center justify-center">
+                            <i class="ph ph-lightbulb text-2xl text-white"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Cuarto Momento</h2>
+                            <p class="text-gray-600">La pregunta como motor del aprendizaje</p>
+                        </div>
+                    </div>
+                    <label class="custom-checkbox flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" class="moment-checkbox hidden" data-moment="cuarto-momento">
+                        <div class="w-6 h-6 border-2 border-gray-300 rounded-md flex items-center justify-center transition-all">
+                            <i class="ph ph-check text-white text-sm opacity-0"></i>
+                        </div>
+                        <span class="font-medium">Completado</span>
+                    </label>
+                </div>
+                
+                <p class="text-gray-600 mb-8">
+                    Exploramos los fundamentos pedagógicos que sustentan el uso reflexivo y crítico de la IA en educación.
+                </p>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="pedagogue-card edu-card p-6 cursor-pointer" data-pedagogue="socrates">
+                        <div class="text-center mb-4">
+                            <img src="images/socrates.jpg" alt="Sócrates" class="w-20 h-20 mx-auto mb-4 rounded-full object-cover border-4 border-blue-200">
+                            <h3 class="font-semibold text-gray-800 mb-2">La mayéutica socrática en IA educativa</h3>
+                            <p class="text-sm text-gray-600">El arte de hacer preguntas para generar conocimiento</p>
+                        </div>
+                        <button class="w-full btn-primary text-sm py-2">
+                            <i class="ph ph-arrow-right mr-2"></i>
+                            Explorar método
+                        </button>
+                    </div>
+                    
+                    <div class="pedagogue-card edu-card p-6 cursor-pointer" data-pedagogue="freire">
+                        <div class="text-center mb-4">
+                            <img src="images/freire.jpg" alt="Paulo Freire" class="w-20 h-20 mx-auto mb-4 rounded-full object-cover border-4 border-teal-200">
+                            <h3 class="font-semibold text-gray-800 mb-2">La problematización (Freire)</h3>
+                            <p class="text-sm text-gray-600">Transformar la realidad a través del pensamiento crítico</p>
+                        </div>
+                        <button class="w-full btn-secondary text-sm py-2">
+                            <i class="ph ph-arrow-right mr-2"></i>
+                            Explorar método
+                        </button>
+                    </div>
+                    
+                    <div class="pedagogue-card edu-card p-6 cursor-pointer" data-pedagogue="lion">
+                        <div class="text-center mb-4">
+                            <img src="images/carinalion.jpg" alt="Carina Lion" class="w-20 h-20 mx-auto mb-4 rounded-full object-cover border-4 border-orange-200">
+                            <h3 class="font-semibold text-gray-800 mb-2">Mirada situada, ética y crítica (Carina Lion)</h3>
+                            <p class="text-sm text-gray-600">Perspectiva crítica sobre la tecnología educativa</p>
+                        </div>
+                        <button class="w-full bg-orange-500 hover:bg-orange-600 text-white text-sm py-2 px-4 rounded-lg transition-colors">
+                            <i class="ph ph-arrow-right mr-2"></i>
+                            Explorar método
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reflexión Final -->
+        <section id="reflexion-final" class="mb-16" data-aos="fade-up">
+            <div class="edu-card p-8 bg-gradient-to-br from-blue-50 to-teal-50 border-blue-200">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-primary rounded-xl flex items-center justify-center">
+                            <i class="ph ph-star text-2xl text-white"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Reflexión Final</h2>
+                            <p class="text-gray-600">Diálogos Generativos para expandir en redes</p>
+                        </div>
+                    </div>
+                    <label class="custom-checkbox flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" class="moment-checkbox hidden" data-moment="reflexion-final">
+                        <div class="w-6 h-6 border-2 border-gray-300 rounded-md flex items-center justify-center transition-all">
+                            <i class="ph ph-check text-white text-sm opacity-0"></i>
+                        </div>
+                        <span class="font-medium">Completado</span>
+                    </label>
+                </div>
+                
+                <div class="mb-8">
+                    <p class="text-gray-700 mb-6">
+                        A lo largo de este encuentro, hemos explorado los diferentes escenarios de vinculación con la IA en educación. 
+                        Cada uno representa una forma distinta de integrar estas tecnologías en nuestra práctica docente.
+                    </p>
+                    
+                    <div class="text-center mb-8">
+                        <a href="https://view.genially.com/671262ed303c44dae0dcf963" target="_blank" class="btn-primary inline-flex items-center gap-2 text-lg px-8 py-4">
+                            <i class="ph ph-lightbulb"></i>
+                            Ir a la reflexión final
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 mb-6">
+                    <h3 class="text-xl font-semibold mb-4 flex items-center gap-2">
+                        <i class="ph ph-device-mobile text-2xl text-blue-600"></i>
+                        Diálogos Generativos para expandir en redes
+                    </h3>
+                    <p class="text-gray-700 mb-4">
+                        En esta etapa, les invitamos a convertirse en creadores y colaboradores activos. Después del encuentro presencial, 
+                        alentamos a generar comunicaciones y productos para compartir en redes sociales.
+                    </p>
+                    
+                    <div class="bg-gradient-to-r from-blue-100 to-teal-100 p-4 rounded-lg mb-6">
+                        <p class="text-center font-medium">
+                            Utilizaremos el hashtag <span class="bg-blue-600 text-white px-2 py-1 rounded font-bold">#diálogosIA</span> 
+                            para dar vida a nuestras conversaciones y experiencias. ✨✨
+                        </p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-3 text-gray-800">¿Qué deben hacer?</h4>
+                            <ul class="text-sm text-gray-700 space-y-2">
+                                <li>• Hasta 5 integrantes: eligen 1 desafío</li>
+                                <li>• De 6 integrantes o más: seleccionan 2 desafíos</li>
+                                <li>• Organizarse internamente para desarrollarlos colaborativamente</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-3 text-gray-800">¿Cómo se publica?</h4>
+                            <ul class="text-sm text-gray-700 space-y-2">
+                                <li>• <strong>Opción 1:</strong> Instagram con #DiálogosIA y @estrategiasIA</li>
+                                <li>• <strong>Opción 2:</strong> Grupo de Telegram en #DiálogosEnRedes</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-red-50 border border-red-200 p-4 rounded-lg text-center">
+                        <p class="font-semibold text-red-800">
+                            ⏰ Fecha límite: martes 9 de diciembre a las 23:59 hs.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <p class="text-gray-700 italic">
+                        Te invitamos a reflexionar sobre tu propio recorrido y a identificar oportunidades para enriquecer tus prácticas educativas con la IA, 
+                        siempre manteniendo como centro el aprendizaje significativo de tus estudiantes.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modales -->
+    <!-- Modal Bitácora -->
+    <div id="bitacora-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header bg-gradient-to-r from-orange-500 to-orange-600">
+                <i class="ph ph-notebook text-2xl"></i>
+                <h3>Bitácora de Aprendizaje</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-4">Registro reflexivo de tu proceso de descubrimiento y construcción de conocimiento con IA.</p>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block font-medium mb-2">Reflexiones del encuentro:</label>
+                        <textarea id="bitacora-text" class="w-full h-32 p-3 border border-gray-300 rounded-lg resize-none" placeholder="Escribe aquí tus reflexiones sobre el encuentro, aprendizajes clave, dudas que surgieron, y cómo planeas aplicar lo aprendido..."></textarea>
+                    </div>
+                    <button id="save-bitacora" class="btn-primary w-full">
+                        <i class="ph ph-floppy-disk mr-2"></i>
+                        Guardar reflexión
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modales de Pedagogos -->
+    <div id="socrates-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header bg-gradient-primary">
+                <img src="images/socrates.jpg" alt="Sócrates" class="w-12 h-12 rounded-full object-cover border-2 border-white">
+                <h3>La mayéutica socrática en IA educativa</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-4">Sócrates desarrolló el arte de hacer preguntas para generar conocimiento. En el contexto de la IA educativa, podemos aplicar este método para:</p>
+                <ul class="space-y-2 text-gray-700">
+                    <li>• Formular preguntas que guíen el aprendizaje con IA</li>
+                    <li>• Desarrollar el pensamiento crítico sobre las respuestas de la IA</li>
+                    <li>• Crear diálogos reflexivos entre estudiantes y sistemas inteligentes</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="freire-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header bg-gradient-secondary">
+                <img src="images/freire.jpg" alt="Paulo Freire" class="w-12 h-12 rounded-full object-cover border-2 border-white">
+                <h3>La problematización (Freire)</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-4">Paulo Freire propuso la problematización como método para transformar la realidad a través del pensamiento crítico. Con la IA podemos:</p>
+                <ul class="space-y-2 text-gray-700">
+                    <li>• Identificar problemas reales que la IA puede ayudar a resolver</li>
+                    <li>• Cuestionar críticamente las soluciones propuestas por la IA</li>
+                    <li>• Desarrollar conciencia crítica sobre el uso de la tecnología</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="lion-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header" style="background: linear-gradient(135deg, #ea580c, #f97316);">
+                <img src="images/carinalion.jpg" alt="Carina Lion" class="w-12 h-12 rounded-full object-cover border-2 border-white">
+                <h3>Mirada situada, ética y crítica (Carina Lion)</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-4">Carina Lion nos invita a una perspectiva crítica sobre la tecnología educativa. Su enfoque nos permite:</p>
+                <ul class="space-y-2 text-gray-700">
+                    <li>• Analizar el contexto específico donde aplicamos la IA</li>
+                    <li>• Considerar las implicaciones éticas del uso de IA en educación</li>
+                    <li>• Mantener una mirada crítica sobre las promesas tecnológicas</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modales de Escenarios -->
+    <div id="producir-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header bg-gradient-primary">
+                <img src="images/insignia-2dialogogenerativoconia.png" alt="Producir con IA" class="w-12 h-12 rounded-full">
+                <h3>Producir con IA - IA como herramienta</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-4">En este escenario, la IA funciona como una herramienta poderosa para la creación de contenidos educativos, automatización de tareas administrativas y optimización de procesos pedagógicos.</p>
+                
+                <h4 class="font-semibold mb-3">Características principales:</h4>
+                <ul class="space-y-2 mb-4 text-gray-700">
+                    <li>• Generación automática de contenidos educativos</li>
+                    <li>• Creación de evaluaciones y rúbricas</li>
+                    <li>• Diseño de materiales visuales y multimedia</li>
+                    <li>• Traducción y adaptación de contenidos</li>
+                </ul>
+                
+                <h4 class="font-semibold mb-3">Ejemplos prácticos:</h4>
+                <ul class="space-y-2 text-gray-700">
+                    <li>• Usar ChatGPT para generar ejercicios de práctica</li>
+                    <li>• Crear infografías con Canva AI</li>
+                    <li>• Generar presentaciones con herramientas como Gamma</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="pensar-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header bg-gradient-secondary">
+                <img src="images/insignia4-dialogogenerativoconuno.png" alt="Pensar con IA" class="w-12 h-12 rounded-full">
+                <h3>Pensar con IA - IA como copiloto</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-4">En este escenario avanzado, la IA se convierte en nuestro compañero de reflexión pedagógica, ayudándonos a analizar situaciones, tomar decisiones informadas y desarrollar estrategias educativas más efectivas.</p>
+                
+                <h4 class="font-semibold mb-3">Características principales:</h4>
+                <ul class="space-y-2 mb-4 text-gray-700">
+                    <li>• Análisis colaborativo de datos educativos</li>
+                    <li>• Reflexión conjunta sobre prácticas pedagógicas</li>
+                    <li>• Ideación y brainstorming asistido</li>
+                    <li>• Toma de decisiones basada en evidencia</li>
+                </ul>
+                
+                <h4 class="font-semibold mb-3">Ejemplos prácticos:</h4>
+                <ul class="space-y-2 text-gray-700">
+                    <li>• Dialogar con Claude sobre estrategias pedagógicas</li>
+                    <li>• Analizar resultados de evaluaciones con IA</li>
+                    <li>• Reflexionar sobre casos educativos complejos</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="crear-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header bg-gradient-secondary">
+                <img src="images/insignia1-continuum.png" alt="Dar vida a la IA" class="w-12 h-12 rounded-full">
+                <h3>Dar vida a la IA - IA como creadora</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-4">En este escenario más avanzado, creamos experiencias educativas donde la IA interactúa directamente con los estudiantes, personalizando el aprendizaje y generando nuevas formas de construcción de conocimiento.</p>
+                
+                <h4 class="font-semibold mb-3">Características principales:</h4>
+                <ul class="space-y-2 mb-4 text-gray-700">
+                    <li>• Tutores virtuales personalizados</li>
+                    <li>• Sistemas adaptativos de aprendizaje</li>
+                    <li>• Experiencias inmersivas con IA</li>
+                    <li>• Creación de agentes educativos especializados</li>
+                </ul>
+                
+                <h4 class="font-semibold mb-3">Ejemplos prácticos:</h4>
+                <ul class="space-y-2 text-gray-700">
+                    <li>• Crear chatbots educativos especializados</li>
+                    <li>• Desarrollar sistemas de tutoría inteligente</li>
+                    <li>• Diseñar experiencias de aprendizaje adaptativo</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modales de Diálogos -->
+    <div id="continuum-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header bg-gradient-primary">
+                <img src="images/insignia1-continuum.png" alt="IA como continuum" class="w-12 h-12 rounded-full">
+                <h3>Explorador/a del pasado y presente - IA como continuum</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-4">Este diálogo nos invita a reflexionar sobre la IA como una continuidad histórica de las herramientas educativas, no como una ruptura radical.</p>
+                
+                <h4 class="font-semibold mb-3">Reflexiones clave:</h4>
+                <ul class="space-y-2 mb-4 text-gray-700">
+                    <li>• ¿Cómo se conecta la IA con las herramientas educativas del pasado?</li>
+                    <li>• ¿Qué permanece y qué cambia en la relación pedagógica?</li>
+                    <li>• ¿Cómo podemos aprender de la historia para integrar mejor la IA?</li>
+                </ul>
+                
+                <div class="bg-blue-50 p-4 rounded-lg">
+                    <p class="text-sm text-gray-700 italic">
+                        "La IA no es el futuro de la educación, es la continuación de una conversación milenaria sobre cómo aprendemos y enseñamos."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="creador-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header bg-gradient-secondary">
+                <img src="images/insignia-2dialogogenerativoconia.png" alt="Creador con IA" class="w-12 h-12 rounded-full">
+                <h3>Creador/a con IA - Diálogo generativo</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-4">Este diálogo explora cómo la IA puede ser nuestro compañero creativo en el proceso de diseño pedagógico.</p>
+                
+                <h4 class="font-semibold mb-3">Aspectos a explorar:</h4>
+                <ul class="space-y-2 mb-4 text-gray-700">
+                    <li>• Co-creación de contenidos educativos</li>
+                    <li>• Iteración y refinamiento de ideas pedagógicas</li>
+                    <li>• Exploración de nuevas posibilidades didácticas</li>
+                </ul>
+                
+                <div class="bg-teal-50 p-4 rounded-lg">
+                    <p class="text-sm text-gray-700 italic">
+                        "La creatividad no se reemplaza, se amplifica cuando dialogamos generativamente con la IA."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="pares-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header bg-gradient-primary">
+                <img src="images/insignia3-dialogogenerativoconpares.png" alt="Diálogo entre pares" class="w-12 h-12 rounded-full">
+                <h3>Dialogador/a entre pares - Construcción colaborativa</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-4">Este diálogo se centra en cómo la IA puede facilitar y enriquecer la colaboración entre docentes y estudiantes.</p>
+                
+                <h4 class="font-semibold mb-3">Dinámicas colaborativas:</h4>
+                <ul class="space-y-2 mb-4 text-gray-700">
+                    <li>• Facilitación de discusiones grupales</li>
+                    <li>• Síntesis de perspectivas múltiples</li>
+                    <li>• Mediación en procesos de construcción colectiva</li>
+                </ul>
+                
+                <div class="bg-purple-50 p-4 rounded-lg">
+                    <p class="text-sm text-gray-700 italic">
+                        "La IA como puente que conecta voces, no como voz que reemplaza."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="reflexivo-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header" style="background: linear-gradient(135deg, #7c3aed, #a855f7);">
+                <img src="images/insignia4-dialogogenerativoconuno.png" alt="Reflexivo expandido" class="w-12 h-12 rounded-full">
+                <h3>Reflexivo/a expandido/a - Diálogo con nosotros mismos</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-4">Este diálogo profundiza en la metacognición y la reflexión personal sobre nuestras prácticas con IA.</p>
+                
+                <h4 class="font-semibold mb-3">Procesos reflexivos:</h4>
+                <ul class="space-y-2 mb-4 text-gray-700">
+                    <li>• Autoconocimiento pedagógico</li>
+                    <li>• Reflexión sobre sesgos y limitaciones</li>
+                    <li>• Desarrollo de criterios éticos personales</li>
+                </ul>
+                
+                <div class="bg-purple-50 p-4 rounded-lg">
+                    <p class="text-sm text-gray-700 italic">
+                        "El diálogo más importante es el que mantenemos con nosotros mismos sobre nuestras decisiones pedagógicas."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="redes-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header" style="background: linear-gradient(135deg, #059669, #10b981);">
+                <img src="images/insignia5-dialogoenredes.png" alt="Diálogo en redes" class="w-12 h-12 rounded-full">
+                <h3>Diálogo en redes - Expansión comunitaria</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-4">Este diálogo explora cómo expandir nuestras reflexiones y aprendizajes hacia comunidades más amplias.</p>
+                
+                <h4 class="font-semibold mb-3">Estrategias de expansión:</h4>
+                <ul class="space-y-2 mb-4 text-gray-700">
+                    <li>• Compartir experiencias en redes sociales</li>
+                    <li>• Crear contenido educativo para la comunidad</li>
+                    <li>• Participar en conversaciones globales sobre IA educativa</li>
+                </ul>
+                
+                <div class="bg-green-50 p-4 rounded-lg">
+                    <p class="text-sm text-gray-700 italic">
+                        "Nuestros aprendizajes cobran sentido cuando se comparten y enriquecen en comunidad."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Inicializar AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out-cubic',
+            once: true
+        });
+    </script>
+</body>
+</html>
